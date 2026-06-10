@@ -1,8 +1,8 @@
 import { useEffect, useSyncExternalStore } from "react";
 import { ClientLink } from "../components/ClientLink";
+import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { IconCheck, IconDocument, IconGradCap, IconMapPin, LogoMark } from "../components/SchoolIcons";
-import { siteNavLinks } from "../navConfig";
+import { IconCheck, IconDocument, IconGradCap, IconMapPin } from "../components/SchoolIcons";
 import { getHash, getPathname, subscribeToHistory } from "../navigation";
 
 const academicCards = [
@@ -42,22 +42,17 @@ const facilities = [
   {
     title: "Bright classrooms",
     desc: "Clean rooms with space to sit, listen, work in groups, and focus on the lesson.",
-    img: "https://images.unsplash.com/photo-1580582932707-520aed937a7e?auto=format&fit=crop&w=800&q=80",
+    img: "/classroom.jpg",
   },
   {
     title: "Safe school buses",
     desc: "We have safe school buses that run on time. They pick children up in the morning and drop them home after school.",
-    img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80",
+    img: "/bus.png",
   },
   {
     title: "Play & sports",
     desc: "Places to run, play, and move so children stay active, make friends, and enjoy break time.",
-    img: "https://images.unsplash.com/photo-1540471541656-46a5383e7a4f?auto=format&fit=crop&w=800&q=80",
-  },
-  {
-    title: "Library & quiet reading",
-    desc: "A calm room for story time, reading books, and quiet work when children need a peaceful space.",
-    img: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80",
+    img: "/sport.png",
   },
 ];
 
@@ -76,18 +71,27 @@ export default function LandingPage() {
     <div id="top" className="min-h-screen bg-cream text-slate-800">
       <SiteHeader />
 
-      <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-24">
+      <section className="relative isolate overflow-hidden bg-navy text-white">
+        <img
+          src="/students.png"
+          alt=""
+          aria-hidden
+          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          width={1800}
+          height={1000}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy/95 via-navy/85 to-navy/70" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-14 lg:px-8 lg:py-24">
           <div className="space-y-6">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-sky-bright/90">
               English Medium · Pre & Primary · Mshangano, Songea
             </p>
             <h1 className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-[2.75rem] xl:text-5xl">
-              A warm school where your child can learn and grow.
+              A warm school with highly experienced and caring teachers.
             </h1>
             <p className="max-w-xl text-lg text-white/80">
-              We are happy to welcome your family. We teach with care, keep fees fair, and you can pay in small parts over
-              time if that helps you.
+              We are happy to welcome your family. Our teachers have many years of experience and care deeply about every
+              child. We keep fees fair, and you can pay in small parts over time if that helps you.
             </p>
             <div className="flex flex-wrap gap-3">
               <ClientLink
@@ -97,7 +101,7 @@ export default function LandingPage() {
                 Join our school
               </ClientLink>
               <ClientLink
-                to="/#facilities"
+                to="/facilities"
                 className="inline-flex items-center justify-center rounded-full border border-white/70 bg-transparent px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 See our school
@@ -107,8 +111,8 @@ export default function LandingPage() {
           <div className="relative">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl shadow-black/40 ring-1 ring-white/10 sm:rounded-[2.25rem]">
               <img
-                src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1100&q=80"
-                alt="Children learning in class"
+                src="/student.png"
+                alt="Gracious Schools students in uniform on the school grounds"
                 className="aspect-[4/3] w-full object-cover"
                 width={1100}
                 height={825}
@@ -157,8 +161,8 @@ export default function LandingPage() {
             </div>
             <div className="relative min-h-[280px] lg:min-h-full">
               <img
-                src="https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=1000&q=80"
-                alt="Children working together"
+                src="/learning.png"
+                alt="Student learning in class at Gracious Schools"
                 className="absolute inset-0 h-full w-full object-cover"
                 width={1000}
                 height={750}
@@ -254,7 +258,7 @@ export default function LandingPage() {
             Your child will use bright classrooms, safe buses that arrive on time, and places to play. We keep the school
             tidy so children feel comfortable every day.
           </p>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {facilities.map((f) => (
               <article
                 key={f.title}
@@ -297,110 +301,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer id="contact" className="bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <LogoMark className="h-11 w-11" />
-                <p className="text-lg font-bold">Gracious Schools</p>
-              </div>
-              <p className="text-sm leading-relaxed text-white/75">
-                We teach pre-primary and primary in English. We want every child to feel safe, happy, and part of our
-                school family in Mshangano, Songea.
-              </p>
-              <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
-                <p className="text-xs font-bold uppercase tracking-[0.15em] text-brand-sky-bright">Call us</p>
-                <a
-                  href="tel:+255769119201"
-                  className="mt-1 block text-lg font-semibold text-white hover:text-brand-sky-bright"
-                >
-                  +255-769-119-201
-                </a>
-                <p className="mt-3 text-xs font-bold uppercase tracking-[0.15em] text-brand-sky-bright">Postal address</p>
-                <p className="mt-1 text-sm font-medium text-white/90">P.O. BOX 835, Songea</p>
-              </div>
-              <div className="flex gap-3">
-                {["facebook", "instagram", "youtube"].map((s) => (
-                  <ClientLink
-                    key={s}
-                    to="/"
-                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/5 text-xs font-semibold uppercase text-white/80 transition hover:bg-white/10"
-                    aria-label={s}
-                  >
-                    {s[0]}
-                  </ClientLink>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky-bright">Page links</p>
-              <ul className="mt-4 space-y-2 text-sm text-white/80">
-                {siteNavLinks.map((l) => (
-                  <li key={l.to}>
-                    <ClientLink to={l.to} className="transition hover:text-white">
-                      {l.labelLine2 ? `${l.label} ${l.labelLine2}` : l.label}
-                    </ClientLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky-bright">Policies</p>
-              <ul className="mt-4 space-y-2 text-sm text-white/80">
-                <li>
-                  <ClientLink to="/" className="transition hover:text-white">
-                    Privacy policy
-                  </ClientLink>
-                </li>
-                <li>
-                  <ClientLink to="/" className="transition hover:text-white">
-                    Keeping children safe
-                  </ClientLink>
-                </li>
-                <li>
-                  <ClientLink to="/" className="transition hover:text-white">
-                    Terms of use
-                  </ClientLink>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky-bright">Visit us</p>
-              <p className="mt-4 text-sm leading-relaxed text-white/80">
-                Gracious Schools
-                <br />
-                Mshangano, Songea
-                <br />
-                Tanzania
-                <br />
-                <span className="text-white/60">Registered: EM.17456</span>
-              </p>
-              <p className="mt-4 text-sm text-white/80">
-                Phone:{" "}
-                <a href="tel:+255769119201" className="font-semibold text-white hover:text-brand-sky-bright">
-                  +255-769-119-201
-                </a>
-              </p>
-              <p className="mt-2 text-sm text-white/80">
-                Mail: <span className="font-medium text-white/90">P.O. BOX 835, Songea</span>
-              </p>
-              <p className="mt-2 text-sm text-white/80">
-                Email:{" "}
-                <a
-                  href="mailto:info@graciousschool.ac.tz"
-                  className="font-semibold text-brand-sky-bright hover:text-white"
-                >
-                  info@graciousschool.ac.tz
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="mt-12 border-t border-white/10 pt-8 text-center text-xs text-white/55">
-            © {new Date().getFullYear()} Gracious Schools. Thank you for visiting our page.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

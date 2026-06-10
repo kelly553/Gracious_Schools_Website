@@ -1,4 +1,4 @@
-import { ClientLink } from "../components/ClientLink";
+import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import {
   IconBanknote,
@@ -7,9 +7,7 @@ import {
   IconGradCap,
   IconInfo,
   IconCheckSmall,
-  LogoMark,
 } from "../components/SchoolIcons";
-import { siteNavLinks } from "../navConfig";
 
 const openGrades = ["KG 1 & 2", "Grade 1", "Grade 2", "Grade 3", "Grade 5"];
 
@@ -26,8 +24,9 @@ export default function AdmissionsPage() {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <img
-          src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1800&q=80"
+          src="/students.png"
           alt=""
+          aria-hidden
           className="absolute inset-0 h-full w-full object-cover opacity-35"
           width={1800}
           height={1000}
@@ -157,69 +156,7 @@ export default function AdmissionsPage() {
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-navy text-white">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-12">
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <LogoMark className="h-11 w-11" />
-                <p className="text-lg font-bold">Gracious Schools</p>
-              </div>
-              <p className="text-sm leading-relaxed text-white/75">
-                English medium pre and primary in Mshangano, Songea. We care about every child and keep fees fair for
-                families.
-              </p>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky-bright">Quick links</p>
-              <ul className="mt-4 space-y-2 text-sm text-white/80">
-                {siteNavLinks.map((l) => (
-                  <li key={l.to}>
-                    <ClientLink to={l.to} className="transition hover:text-white">
-                      {l.labelLine2 ? `${l.label} ${l.labelLine2}` : l.label}
-                    </ClientLink>
-                  </li>
-                ))}
-                <li>
-                  <ClientLink to="/" className="transition hover:text-white">
-                    Privacy policy
-                  </ClientLink>
-                </li>
-                <li>
-                  <ClientLink to="/" className="transition hover:text-white">
-                    Terms of use
-                  </ClientLink>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-sky-bright">Contact us</p>
-              <p className="mt-4 text-sm leading-relaxed text-white/80">
-                P.O. BOX 835, Songea
-                <br />
-                Mshangano, Tanzania
-              </p>
-              <p className="mt-4">
-                <a href="tel:+255769119201" className="text-sm font-semibold text-white hover:text-brand-sky-bright">
-                  +255-769-119-201
-                </a>
-              </p>
-              <p className="mt-2">
-                <a
-                  href="mailto:info@graciousschool.ac.tz"
-                  className="text-sm font-semibold text-brand-sky-bright hover:text-white"
-                >
-                  info@graciousschool.ac.tz
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="mt-12 border-t border-white/10 pt-8 text-center text-xs text-white/55">
-            © {new Date().getFullYear()} Gracious Schools. All rights reserved.
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

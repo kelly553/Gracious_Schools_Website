@@ -1,32 +1,12 @@
-import { useId } from "react";
-
 export function LogoMark({ className = "h-9 w-9" }: { className?: string }) {
-  const gid = useId().replace(/:/g, "");
   return (
-    <svg className={className} viewBox="0 0 40 48" fill="none" aria-hidden>
-      <path
-        d="M4 10c0-4 3.5-7 8-8 6-1.5 12-1.5 18 0 4.5 1 8 4 8 8v22c0 6-4.5 11-10 14l-6 3-6-3C10 51 4 46 4 40V10Z"
-        fill="#FCF9F6"
-        stroke="#94A3B8"
-        strokeWidth="1.5"
-      />
-      <path d="M8 14h24v10H8z" fill="#0B1B3A" />
-      <path d="M20 12v20" stroke="#0B1B3A" strokeWidth="1.2" strokeLinecap="round" />
-      <path d="M16 34h8l-4 6-4-6Z" fill="#0B1B3A" />
-      <path
-        d="M6 40c4 2 8 3 14 3s10-1 14-3"
-        stroke={`url(#ribbon-${gid})`}
-        strokeWidth="5"
-        strokeLinecap="round"
-      />
-      <defs>
-        <linearGradient id={`ribbon-${gid}`} x1="6" y1="40" x2="34" y2="40" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#0B1B3A" />
-          <stop offset="0.5" stopColor="#38BDF8" />
-          <stop offset="1" stopColor="#0B1B3A" />
-        </linearGradient>
-      </defs>
-    </svg>
+    <img
+      src="/logo.png"
+      alt="Gracious Schools logo"
+      className={`${className} object-contain`}
+      width={48}
+      height={48}
+    />
   );
 }
 
@@ -96,9 +76,9 @@ export function IconDocument({ className = "h-5 w-5" }: { className?: string }) 
   );
 }
 
-export function IconMapPin({ className = "h-5 w-5" }: { className?: string }) {
+export function IconMapPin({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
       <path
         d="M12 21s7-4.35 7-10a7 7 0 1 0-14 0c0 5.65 7 10 7 10Z"
         stroke="currentColor"
@@ -149,6 +129,110 @@ export function IconInfo({ className = "h-5 w-5" }: { className?: string }) {
       <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
       <path d="M12 10v6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
       <circle cx="12" cy="7" r="1.2" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function IconShield({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M12 3 5 6v6c0 5 3.5 9 7 10 3.5-1 7-5 7-10V6l-7-3Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M9 12.5 11 14.5 15 10.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IconTree({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M12 22V12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M8 10c0-2 1.8-4 4-4s4 2 4 4c0 2-1.5 3.5-4 4-2.5-.5-4-2-4-4Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path d="M6 14c0-1.5 1.2-3 3-3.2M18 14c0-1.5-1.2-3-3-3.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconLaptop({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="4" y="5" width="16" height="11" rx="1" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M2 19h20" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M8 9h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function IconBasketball({ className = "h-6 w-6" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M12 3v18M3 12h18" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M5.6 5.6c4.2 4.2 4.2 8.6 0 12.8M18.4 5.6c-4.2 4.2-4.2 8.6 0 12.8" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function IconPhone({ className }: { className?: string }) {
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M6.5 4h3l1.5 4.5-2 1.2a12 12 0 0 0 5.3 5.3l1.2-2L20 14.5v3a1.5 1.5 0 0 1-1.3 1.5 16 16 0 0 1-14.2-14A1.5 1.5 0 0 1 6.5 4Z"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function IconMail({ className }: { className?: string }) {
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M3 7l9 6 9-6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function IconGlobe({ className }: { className?: string }) {
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function IconSend({ className }: { className?: string }) {
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path
+        d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function IconMapUi({ className }: { className?: string }) {
+  return (
+    <svg className={`h-5 w-5 shrink-0 ${className ?? ""}`.trim()} viewBox="0 0 24 24" fill="none" aria-hidden>
+      <path d="M9 20l-5.5-2V6l5.5 2 5-2 5.5 2V18l-5.5 2-5-2Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M9 10V20M14 8v12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="14" cy="6" r="2" fill="currentColor" />
     </svg>
   );
 }

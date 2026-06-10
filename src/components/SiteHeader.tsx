@@ -6,7 +6,9 @@ import { LogoMark } from "./SchoolIcons";
 
 function navLinkIsActive(pathname: string, hash: string, to: string) {
   if (to === "/admissions") return pathname === "/admissions";
+  if (to === "/contact") return pathname === "/contact";
   if (to === "/") return pathname === "/" && !hash;
+  if (to.startsWith("/#")) return pathname === "/" && hash === to.slice(1);
   return false;
 }
 
