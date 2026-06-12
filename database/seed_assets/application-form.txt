@@ -1,0 +1,6 @@
+Gracious Schools — Application form (placeholder)
+
+Please visit the school office at Mshangano, Songea, or call +255-769-119-201.
+Email: info@graciousschool.ac.tz
+
+Replace this file with your official PDF in the public folder as application-form.pdf and update the link in AdmissionsPage.tsx if needed.

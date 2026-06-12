@@ -1,0 +1,27 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\ContactMessage;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+
+class ContactController extends Controller
+{
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:120'],
+            'email' => ['required', 'email:rfc', 'max:190'],
+            'subject' => ['required', 'string', 'max:190'],
+            'message' => ['required', 'string', 'max:5000'],
+        ]);
+
+        ContactMessage::create($validated);
+
+        return back()->with(
+            'success',
+            'Thank you! We received your message and will reply soon.'
+        );
+    }
+}
